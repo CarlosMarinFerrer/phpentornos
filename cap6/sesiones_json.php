@@ -1,5 +1,5 @@
 <?php
-function comprobar_sesion(int $timeout = 900): bool
+function comprobar_sesion(int $timeout = 5): bool
 { // 900s = 15 min
 	session_start();
 	// Si no hay usuario, no hay sesión válida
