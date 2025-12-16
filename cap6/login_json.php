@@ -3,17 +3,20 @@ require_once '..\cap4\bd.php';
 /*formulario de login habitual
 si va bien abre sesión, guarda el nombre de usuario y redirige a principal.php 
 si va mal, mensaje de error */
-if ($_SERVER["REQUEST_METHOD"] == "POST") {  
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	error_log("bien el post" . print_r($_POST['usuario'], true));
 	$usu = comprobar_usuario($_POST['usuario'], $_POST['clave']);
-	if($usu===FALSE){
+	if ($usu === FALSE) {
 		echo "FALSE";
-	}else{
+	} else {
 		session_start();
 		// $usu tiene campos correo y codRes, correo 
 		$_SESSION['usuario'] = $usu;
 		$_SESSION['carrito'] = [];
+
+		$ahora = time();
+		$_SESSION['ultima_actividad'] = $ahora;
+
 		echo "TRUE";
-		
-	}	
+	}
 }
