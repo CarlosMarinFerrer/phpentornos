@@ -1,7 +1,23 @@
 <?php
-function comprobar_sesion(){
+function comprobar_sesion(int $timeout = 900): bool { // 900s = 15 min
 	session_start();
-	if(!isset($_SESSION['usuario'])){	
+
+	// Si no hay usuario, no hay sesión válida
+	if (!isset($_SESSION['usuario'])) {
 		return false;
-	}else return true;		
+	}
+
+	$ahora = time();
+
+	// Si existe marca de actividad y ha expirado -> cerrar sesión
+	if (isset($_SESSION['ultima_actividad']) && ($ahora - $_SESSION['ultima_actividad']) > $timeout) {
+		session_unset();
+    	session_destroy();
+		return false;
+	}
+
+	// Actualiza actividad
+	$_SESSION['ultima_actividad'] = $ahora;
+	
+	return true;
 }
