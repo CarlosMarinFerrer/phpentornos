@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html>
-	<head>
+<?php
+#comentario miguel
+?>
+<head>
 		<title>Formulario de login</title>
 		<meta charset = "UTF-8">
 		<script type = "text/javascript" src = "js/cargarDatos.js"></script>		
