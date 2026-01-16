@@ -6,7 +6,8 @@
 		<script type = "text/javascript" src = "js/cargarDatos.js"></script>		
 		<script type = "text/javascript" src = "js/sesion.js"></script>				
 	</head>	
-	<body>		
+	<body>
+		<h2>Misión cumplida por Felipe</h2>		
 		<section id = "login">
 			<form onsubmit="return login()" method = "POST">
 				Usuario	<input id = "usuario" type = "text">			
