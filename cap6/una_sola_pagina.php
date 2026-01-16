@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
+		<h2>JAIME ARENAL ROCHA</h2>
 		<title>Formulario de login</title>
 		<meta charset = "UTF-8">
 		<script type = "text/javascript" src = "js/cargarDatos.js"></script>		
@@ -22,6 +23,6 @@
 			<section id = "contenido">			
 			</section>			
 		</section>	
-		
+<!-- He puesto un comentario, soy Jaime--->
 	</body>
 </html>
