@@ -19,6 +19,6 @@ if ($stock - $unidades >= 0){
 	$_SESSION['carrito'][$cod] = $unidades;	
     }	
 }else {
-   $mensaje = "no hay suficiente stock";
+   $mensaje = "No hay suficiente stock, se requiere una reposición. Por favor, intentelo más tarde";
 }
 header("Location: productos.php?categoria=". $_SESSION['codCategoria'] . "&mensaje=$mensaje");
